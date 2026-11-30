@@ -6,11 +6,34 @@ namespace EmotionsGame.Enemies
     [DisallowMultipleComponent]
     public sealed class EnemyTweenAnimator : MonoBehaviour
     {
+        [SerializeField] private Transform floatTarget;
+
         private Tween floatTween;
         private Tween rotationTween;
         private Vector3 restingLocalPosition;
         private Quaternion restingLocalRotation;
+        private BoxCollider[] colliders;
+        private float[] baseColliderCenterY;
         private bool hasBaseState;
+
+        private Transform FloatTransform => floatTarget != null ? floatTarget : transform;
+
+        private void Awake()
+        {
+            if (floatTarget != null)
+            {
+                return;
+            }
+
+            foreach (Transform child in transform)
+            {
+                if (child.GetComponent<MeshRenderer>() != null)
+                {
+                    floatTarget = child;
+                    return;
+                }
+            }
+        }
 
         public void Play(EnemyConfigSO config)
         {
@@ -20,15 +43,24 @@ namespace EmotionsGame.Enemies
                 return;
             }
 
-            restingLocalPosition = transform.localPosition;
+            Transform animated = FloatTransform;
+            restingLocalPosition = animated.localPosition;
             restingLocalRotation = transform.localRotation;
+            colliders = GetComponents<BoxCollider>();
+            baseColliderCenterY = new float[colliders.Length];
+            for (int i = 0; i < colliders.Length; i++)
+            {
+                baseColliderCenterY[i] = colliders[i].center.y;
+            }
+
             hasBaseState = true;
             float targetY = restingLocalPosition.y + config.FloatAmplitude;
 
-            floatTween = transform.DOLocalMoveY(targetY, config.FloatDuration)
+            floatTween = animated.DOLocalMoveY(targetY, config.FloatDuration)
                 .SetDelay(config.FloatDelay)
                 .SetEase(config.FloatEase)
-                .SetLoops(-1, LoopType.Yoyo);
+                .SetLoops(-1, LoopType.Yoyo)
+                .OnUpdate(UpdateColliderCenter);
 
             if (!HasFixedRotation())
             {
@@ -58,10 +90,28 @@ namespace EmotionsGame.Enemies
                 return;
             }
 
-            transform.localPosition = restingLocalPosition;
+            FloatTransform.localPosition = restingLocalPosition;
             if (!HasFixedRotation())
             {
                 transform.localRotation = restingLocalRotation;
+            }
+
+            for (int i = 0; i < colliders.Length; i++)
+            {
+                Vector3 center = colliders[i].center;
+                center.y = baseColliderCenterY[i];
+                colliders[i].center = center;
+            }
+        }
+
+        private void UpdateColliderCenter()
+        {
+            float offset = FloatTransform.localPosition.y - restingLocalPosition.y;
+            for (int i = 0; i < colliders.Length; i++)
+            {
+                Vector3 center = colliders[i].center;
+                center.y = baseColliderCenterY[i] + offset;
+                colliders[i].center = center;
             }
         }
 

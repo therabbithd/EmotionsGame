@@ -7,6 +7,7 @@ namespace EmotionsGame.Enemies
     public sealed class EnemyController : MonoBehaviour, IDamageable, EmotionsGame.Health.IDamageDealerHitHandler
     {
         [SerializeField] private string targetTag = "Player";
+        [SerializeField, Min(1)] private int contactDamage = 1;
 
         private EnemyTweenAnimator tweenAnimator;
         private EnemyMotion motion;
@@ -66,7 +67,13 @@ namespace EmotionsGame.Enemies
             float distance = Vector3.Distance(transform.position, target.position);
             if (distance <= config.AttackDistance)
             {
-                motion.NotifyHit();
+                EmotionsGame.Health.IDamageable player = target.GetComponentInParent<EmotionsGame.Health.IDamageable>();
+                if (player != null)
+                {
+                    player.TakeDamage(contactDamage);
+                }
+
+                Defeat();
                 return;
             }
 
@@ -106,7 +113,7 @@ namespace EmotionsGame.Enemies
                 return;
             }
 
-            motion.NotifyHit();
+            Defeat();
         }
 
         private void Defeat()

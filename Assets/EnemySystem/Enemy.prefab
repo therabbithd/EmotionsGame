@@ -14,6 +14,7 @@ GameObject:
   - component: {fileID: 4166322478120825922}
   - component: {fileID: 2137784132734050096}
   - component: {fileID: 8158457967315307685}
+  - component: {fileID: 6682944334655274676}
   m_Layer: 0
   m_Name: Enemy
   m_TagString: Untagged
@@ -49,6 +50,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a7be680802ea74cbfb439f99ee5369da, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EmotionsGame.Enemies.EnemyTweenAnimator
+  floatTarget: {fileID: 0}
 --- !u!114 &5078343653230048327
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -74,6 +76,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EmotionsGame.Enemies.EnemyController
   targetTag: Player
+  contactDamage: 1
 --- !u!114 &2137784132734050096
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -109,6 +112,27 @@ MonoBehaviour:
   fixedXAngle: 0
   fixedZAngle: 0
   rotationSpeed: 10
+--- !u!65 &6682944334655274676
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2484663684885481746}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 2.0736217, y: 1.2, z: 1}
+  m_Center: {x: -1.0187256, y: 0.24999073, z: 0}
 --- !u!1001 &8261282887953217489
 PrefabInstance:
   m_ObjectHideFlags: 0

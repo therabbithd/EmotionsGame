@@ -5,6 +5,8 @@ namespace EmotionsGame.Core
 {
     public static class GameState
     {
+        private const int startingAmmo = 12;
+
         private static int currentLevelIndex;
         private static int totalScore;
         private static int levelStartScore;
@@ -35,7 +37,7 @@ namespace EmotionsGame.Core
             totalScore = 0;
             levelStartScore = 0;
             lives = 3;
-            ammo = 0;
+            ammo = startingAmmo;
             paused = false;
             running = true;
             Notify();
@@ -47,7 +49,7 @@ namespace EmotionsGame.Core
             totalScore = Mathf.Max(0, score);
             levelStartScore = totalScore;
             lives = Mathf.Clamp(savedLives, 1, 3);
-            ammo = 0;
+            ammo = startingAmmo;
             paused = false;
             running = true;
             Notify();
@@ -57,6 +59,11 @@ namespace EmotionsGame.Core
         {
             currentLevelIndex = Mathf.Clamp(index, 0, GameSceneNames.LevelCount - 1);
             levelStartScore = totalScore;
+            if (ammo <= 0)
+            {
+                ammo = startingAmmo;
+                AmmoChanged?.Invoke(ammo);
+            }
             paused = false;
             running = true;
             LevelChanged?.Invoke(currentLevelIndex);

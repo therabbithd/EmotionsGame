@@ -291,6 +291,9 @@ namespace EmotionsGame.Core
         {
             SaveService.ResetAll();
             SfxService.Instance?.SetVolume(SaveService.Data.sfxVolume);
+            SfxService.Instance?.SetMasterVolume(SaveService.Data.masterVolume);
+            MusicService.Instance?.SetVolume(SaveService.Data.musicVolume);
+            MusicService.Instance?.SetMasterVolume(SaveService.Data.masterVolume);
             ui?.Flash("Progreso borrado");
             ShowMenu();
         }
@@ -361,6 +364,7 @@ namespace EmotionsGame.Core
         private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
         {
             UnbindScene();
+            ui = FindAnyObjectByType<GameUI>();
 
             if (!IsLevelScene(scene.name))
             {

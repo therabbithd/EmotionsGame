@@ -46,17 +46,24 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EmotionsGame.Enemies.EnemySpawner
   enemyTypes:
   - {fileID: 11400000, guid: 61bc5fbeea89dc89e97a7e813e29662b, type: 2}
+  assignedTarget: {fileID: 0}
   targetTag: Player
   spawnPoints: []
   initialDelay: 2
   activationDistance: 15
+  maxEnemiesPerLevel: 6
   enemiesPerWave: 3
   waveIncrement: 1
   wavePause: 4
+  maxActiveEnemies: 2
   spawnInterval: 0.6
   minimumSpawnInterval: 0.15
   intervalReductionPerWave: 0.05
   spawnRadius: 5
+  spawnAboveTarget: 1
+  minSpawnHeight: 3
+  maxSpawnHeight: 5
+  horizontalSpread: 1
 --- !u!1 &2592494419816235741
 GameObject:
   m_ObjectHideFlags: 0

@@ -14,6 +14,8 @@ namespace EmotionsGame.Save
         public int lastLives = 3;
         public int runsCompleted;
         public float sfxVolume = 0.8f;
+        public float musicVolume = 0.6f;
+        public float masterVolume = 1f;
         public string lastPlayedUtc = string.Empty;
     }
 
@@ -94,6 +96,18 @@ namespace EmotionsGame.Save
             Save();
         }
 
+        public static void SetMusicVolume(float volume)
+        {
+            Data.musicVolume = Mathf.Clamp01(volume);
+            Save();
+        }
+
+        public static void SetMasterVolume(float volume)
+        {
+            Data.masterVolume = Mathf.Clamp01(volume);
+            Save();
+        }
+
         public static void ResetAll()
         {
             data = new SaveData();
@@ -129,6 +143,8 @@ namespace EmotionsGame.Save
                 loaded.lastLevel = Mathf.Clamp(loaded.lastLevel, 0, 2);
                 loaded.lastLives = Mathf.Clamp(loaded.lastLives, 1, 3);
                 loaded.sfxVolume = Mathf.Clamp01(loaded.sfxVolume);
+                loaded.musicVolume = Mathf.Clamp01(loaded.musicVolume);
+                loaded.masterVolume = Mathf.Clamp01(loaded.masterVolume);
                 return loaded;
             }
             catch (Exception exception)

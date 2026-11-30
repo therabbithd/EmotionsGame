@@ -172,18 +172,12 @@ namespace EmotionsGame.Enemies
         private void TranslateTowards(Vector3 destination, float speed)
         {
             Vector3 delta = destination - transform.position;
-            delta.y = 0f;
-
             if (delta.sqrMagnitude < 0.0001f)
             {
                 return;
             }
 
-            Vector3 step = delta.normalized * (speed * Time.deltaTime);
-            Vector3 position = transform.position;
-            position.x += step.x;
-            position.z += step.z;
-            transform.position = position;
+            transform.position += delta.normalized * (speed * Time.deltaTime);
         }
 
         private static float FlatDistance(Vector3 from, Vector3 to)

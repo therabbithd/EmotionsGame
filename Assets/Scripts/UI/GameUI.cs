@@ -45,8 +45,11 @@ namespace EmotionsGame.UI
 
         [Header("Settings")]
         [SerializeField] private Text sfxValueText;
-        [SerializeField] private Button sfxMinusButton;
-        [SerializeField] private Button sfxPlusButton;
+        [SerializeField] private Slider sfxSlider;
+        [SerializeField] private Text musicValueText;
+        [SerializeField] private Slider musicSlider;
+        [SerializeField] private Text masterValueText;
+        [SerializeField] private Slider masterSlider;
         [SerializeField] private Button resetButton;
         [SerializeField] private Button settingsBackButton;
 
@@ -81,8 +84,9 @@ namespace EmotionsGame.UI
             Wire(pauseMenuButton, () => GameFlowController.Instance?.ReturnToMenu());
             Wire(pauseSettingsButton, () => GameFlowController.Instance?.ShowSettings());
 
-            Wire(sfxMinusButton, () => AdjustSfx(-0.1f));
-            Wire(sfxPlusButton, () => AdjustSfx(0.1f));
+            WireSlider(sfxSlider, OnSfxChanged);
+            WireSlider(musicSlider, OnMusicChanged);
+            WireSlider(masterSlider, OnMasterChanged);
             Wire(resetButton, () => GameFlowController.Instance?.ResetProgress());
             Wire(settingsBackButton, () => GameFlowController.Instance?.Back());
 
@@ -94,6 +98,7 @@ namespace EmotionsGame.UI
 
             GameState.Changed += Refresh;
             SetPanel(transitionPanel, false);
+            RefreshAudio();
         }
 
         private void OnDestroy()
@@ -126,7 +131,7 @@ namespace EmotionsGame.UI
 
             if (screen == GameFlowController.Screen.Settings)
             {
-                RefreshSfx();
+                RefreshAudio();
             }
 
             if (screen == GameFlowController.Screen.Credits && creditsText != null)
@@ -229,20 +234,67 @@ namespace EmotionsGame.UI
             }
         }
 
-        private void AdjustSfx(float delta)
+        private void OnSfxChanged(float value)
         {
-            float value = Mathf.Clamp01(SaveService.Data.sfxVolume + delta);
             SaveService.SetSfxVolume(value);
             SfxService.Instance?.SetVolume(value);
-            SfxService.Instance?.Play(SfxCue.UiClick);
-            RefreshSfx();
+            RefreshAudio();
         }
 
-        private void RefreshSfx()
+        private void OnMusicChanged(float value)
         {
+            SaveService.SetMusicVolume(value);
+            MusicService.Instance?.SetVolume(value);
+            RefreshAudio();
+        }
+
+        private void OnMasterChanged(float value)
+        {
+            SaveService.SetMasterVolume(value);
+            SfxService.Instance?.SetMasterVolume(value);
+            MusicService.Instance?.SetMasterVolume(value);
+            RefreshAudio();
+        }
+
+        private void RefreshAudio()
+        {
+            SaveData save = SaveService.Data;
             if (sfxValueText != null)
             {
-                sfxValueText.text = $"Efectos: {Mathf.RoundToInt(SaveService.Data.sfxVolume * 100f)}%";
+                sfxValueText.text = $"Efectos: {Mathf.RoundToInt(save.sfxVolume * 100f)}%";
+            }
+
+            if (musicValueText != null)
+            {
+                musicValueText.text = $"Música: {Mathf.RoundToInt(save.musicVolume * 100f)}%";
+            }
+
+            if (masterValueText != null)
+            {
+                masterValueText.text = $"General: {Mathf.RoundToInt(save.masterVolume * 100f)}%";
+            }
+
+            SetSliderValue(sfxSlider, save.sfxVolume);
+            SetSliderValue(musicSlider, save.musicVolume);
+            SetSliderValue(masterSlider, save.masterVolume);
+        }
+
+        private static void WireSlider(Slider slider, UnityEngine.Events.UnityAction<float> action)
+        {
+            if (slider == null)
+            {
+                return;
+            }
+
+            slider.onValueChanged.RemoveAllListeners();
+            slider.onValueChanged.AddListener(action);
+        }
+
+        private static void SetSliderValue(Slider slider, float value)
+        {
+            if (slider != null)
+            {
+                slider.SetValueWithoutNotify(Mathf.Clamp01(value));
             }
         }
 

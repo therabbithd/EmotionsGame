@@ -1,4 +1,5 @@
 using UnityEngine;
+using EmotionsGame.Save;
 
 namespace EmotionsGame.Audio
 {
@@ -20,6 +21,7 @@ namespace EmotionsGame.Audio
         public static SfxService Instance { get; private set; }
 
         private AudioSource source;
+        private float volume;
         private AudioClip uiClick;
         private AudioClip pickup;
         private AudioClip damage;
@@ -41,7 +43,8 @@ namespace EmotionsGame.Audio
             source = gameObject.AddComponent<AudioSource>();
             source.playOnAwake = false;
             source.spatialBlend = 0f;
-            source.volume = Mathf.Clamp01(UnityEngine.PlayerPrefs.GetFloat("EmotionsSfx", 0.8f));
+            volume = Mathf.Clamp01(SaveService.Data.sfxVolume);
+            ApplyVolume();
 
             uiClick = Tone("UI Click", 620f, 0.06f, 0.4f, false);
             pickup = Tone("Pickup", 880f, 0.14f, 0.6f, false);
@@ -53,12 +56,23 @@ namespace EmotionsGame.Audio
             levelStart = Tone("Level Start", 520f, 0.2f, 0.5f, false);
         }
 
-        public void SetVolume(float volume)
+        public void SetVolume(float value)
         {
-            float clamped = Mathf.Clamp01(volume);
-            source.volume = clamped;
-            UnityEngine.PlayerPrefs.SetFloat("EmotionsSfx", clamped);
-            UnityEngine.PlayerPrefs.Save();
+            volume = Mathf.Clamp01(value);
+            ApplyVolume();
+        }
+
+        public void SetMasterVolume(float value)
+        {
+            ApplyVolume();
+        }
+
+        private void ApplyVolume()
+        {
+            if (source != null)
+            {
+                source.volume = volume * Mathf.Clamp01(SaveService.Data.masterVolume);
+            }
         }
 
         public void Play(SfxCue cue)
