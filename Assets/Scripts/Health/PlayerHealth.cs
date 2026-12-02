@@ -119,6 +119,19 @@ namespace EmotionsGame.Health
             LivesChanged?.Invoke(currentLives, maxLives);
         }
 
+        /// <summary>Kills the player immediately, bypassing shields and invulnerability.</summary>
+        public void Kill()
+        {
+            if (dead)
+            {
+                return;
+            }
+
+            currentLives = 0;
+            LivesChanged?.Invoke(currentLives, maxLives);
+            Die();
+        }
+
         /// <summary>Grants charges that each block one incoming hit.</summary>
         public void AddShield(int charges = 1)
         {

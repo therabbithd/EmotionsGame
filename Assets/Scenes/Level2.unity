@@ -2909,6 +2909,39 @@ MonoBehaviour:
   camDimensionB: {fileID: 2099456799}
   rotationSpeed: 10
   faceZAngle: 75
+--- !u!114 &1450227292
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1952498819}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 328949fda46c48308765f4ed717c8169, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EmotionsGame.Gameplay.PlayerFallDeath
+  killY: -5
+  triggerGameOver: 1
+--- !u!114 &1513127943
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1952498819}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8b4b5ac09d777fbc5a3d7626843c2a3f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EmotionsGame.Health.PlayerHealth
+  maxLives: 3
+  currentLives: 0
+  shieldCharges: 0
+  invulnerabilityDuration: 1
+  blinkInterval: 0.1
+  blinkRenderers: []
+  movement: {fileID: 0}
 --- !u!1 &2080940107
 GameObject:
   m_ObjectHideFlags: 0

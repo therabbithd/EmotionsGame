@@ -2212,6 +2212,21 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8b4b5ac09d777fbc5a3d7626843c2a3f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EmotionsGame.Health.PlayerHealth
+
+--- !u!114 &1801805175
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1801805165}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 328949fda46c48308765f4ed717c8169, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EmotionsGame.Gameplay.PlayerFallDeath
+  killY: -5
+  triggerGameOver: 1
 --- !u!1 &1818751476
 GameObject:
   m_ObjectHideFlags: 0

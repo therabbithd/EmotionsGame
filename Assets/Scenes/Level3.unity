@@ -632,7 +632,7 @@ Transform:
   m_GameObject: {fileID: 358167435}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 1, z: 0, w: 0}
-  m_LocalPosition: {x: 9.18, y: 1.18, z: -1.4}
+  m_LocalPosition: {x: 9.95, y: 1, z: -1.4}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -784,7 +784,7 @@ Transform:
   m_GameObject: {fileID: 910000001}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 1.18, z: 1.11}
+  m_LocalPosition: {x: -2.48, y: 1, z: 1.11}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -1578,6 +1578,20 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: ec39aa4d009ac57f3af4f3dd72d6713a, type: 3}
+--- !u!114 &1292906204
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1952498819}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 328949fda46c48308765f4ed717c8169, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EmotionsGame.Gameplay.PlayerFallDeath
+  killY: -5
+  triggerGameOver: 1
 --- !u!1001 &1307205144
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1873,6 +1887,25 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 1006168584380309384, guid: 9f3bb7e27a1113478ad00834c884621c, type: 3}
   m_PrefabInstance: {fileID: 1315037638}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1330746017
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1952498819}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8b4b5ac09d777fbc5a3d7626843c2a3f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EmotionsGame.Health.PlayerHealth
+  maxLives: 3
+  currentLives: 0
+  shieldCharges: 0
+  invulnerabilityDuration: 1
+  blinkInterval: 0.1
+  blinkRenderers: []
+  movement: {fileID: 0}
 --- !u!1001 &1357787538
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2478,6 +2511,12 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 4785153307690823416, guid: 9637e96b77fd9db4491c94ebfd273c2e, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1952498820}
+    - targetCorrespondingSourceObject: {fileID: 4785153307690823416, guid: 9637e96b77fd9db4491c94ebfd273c2e, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1292906204}
+    - targetCorrespondingSourceObject: {fileID: 4785153307690823416, guid: 9637e96b77fd9db4491c94ebfd273c2e, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1330746017}
   m_SourcePrefab: {fileID: 100100000, guid: 9637e96b77fd9db4491c94ebfd273c2e, type: 3}
 --- !u!4 &1952498818 stripped
 Transform:

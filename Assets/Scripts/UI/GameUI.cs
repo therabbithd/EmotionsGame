@@ -136,7 +136,7 @@ namespace EmotionsGame.UI
 
             if (screen == GameFlowController.Screen.Credits && creditsText != null)
             {
-                creditsText.text = "Emotions Game\n\nDiseño y código: equipo del proyecto\nMúsica: se añadirá manualmente\nGracias por jugar.";
+                creditsText.text = "Emotions Game\n\nDiseño y código: Guillermo Diañez Gomez\nMúsica: 4 estaciones de vivaldi\nGracias por jugar.";
             }
 
             Refresh();
@@ -164,7 +164,7 @@ namespace EmotionsGame.UI
         {
             if (endTitleText != null)
             {
-                endTitleText.text = runComplete ? "¡JUGO COMPLETADO!" : victory ? "NIVEL SUPERADO" : "FIN DEL INTENTO";
+                endTitleText.text = runComplete ? "¡JUEGO COMPLETADO!" : victory ? "NIVEL SUPERADO" : "FIN DEL INTENTO";
             }
 
             if (endDetailsText != null)
