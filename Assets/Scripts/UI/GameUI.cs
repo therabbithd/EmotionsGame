@@ -109,7 +109,7 @@ namespace EmotionsGame.UI
         public void Show(GameFlowController.Screen screen)
         {
             SetPanel(menuPanel, screen == GameFlowController.Screen.Menu);
-            SetPanel(hudPanel, screen == GameFlowController.Screen.Playing || screen == GameFlowController.Screen.Paused || screen == GameFlowController.Screen.Settings || screen == GameFlowController.Screen.Credits);
+            SetPanel(hudPanel, screen == GameFlowController.Screen.Playing || screen == GameFlowController.Screen.Paused);
             SetPanel(pausePanel, screen == GameFlowController.Screen.Paused);
             SetPanel(settingsPanel, screen == GameFlowController.Screen.Settings);
             SetPanel(creditsPanel, screen == GameFlowController.Screen.Credits);

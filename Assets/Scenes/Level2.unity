@@ -183,7 +183,8 @@ PrefabInstance:
       propertyPath: m_Name
       value: ANGRY_Obstacle_2 (1)
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 2644398634243729787, guid: 15ddd336e60a15cd49f33a40f7da5993, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
@@ -814,7 +815,8 @@ PrefabInstance:
       propertyPath: m_Name
       value: ANGRY_Obstacle_2 (3)
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 2644398634243729787, guid: 15ddd336e60a15cd49f33a40f7da5993, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
@@ -888,7 +890,8 @@ PrefabInstance:
       propertyPath: m_Name
       value: ANGRY_Obstacle_1 (3)
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 2644398634243729787, guid: 15ddd336e60a15cd49f33a40f7da5993, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
@@ -962,7 +965,8 @@ PrefabInstance:
       propertyPath: m_Name
       value: ANGRY_Obstacle_2 (3)
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 2644398634243729787, guid: 15ddd336e60a15cd49f33a40f7da5993, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
@@ -1116,7 +1120,8 @@ PrefabInstance:
       propertyPath: m_Name
       value: ANGRY_Obstacle_1
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 2644398634243729787, guid: 15ddd336e60a15cd49f33a40f7da5993, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
@@ -1190,7 +1195,8 @@ PrefabInstance:
       propertyPath: m_Name
       value: ANGRY_Obstacle_1 (3)
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 2644398634243729787, guid: 15ddd336e60a15cd49f33a40f7da5993, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
@@ -1567,7 +1573,8 @@ PrefabInstance:
       propertyPath: m_Name
       value: ANGRY_Obstacle_2 (4)
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 2644398634243729787, guid: 15ddd336e60a15cd49f33a40f7da5993, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
@@ -1733,7 +1740,8 @@ PrefabInstance:
       propertyPath: m_Name
       value: ANGRY_Obstacle_2 (2)
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 2644398634243729787, guid: 15ddd336e60a15cd49f33a40f7da5993, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
@@ -1807,7 +1815,8 @@ PrefabInstance:
       propertyPath: m_Name
       value: ANGRY_Obstacle_2 (4)
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 2644398634243729787, guid: 15ddd336e60a15cd49f33a40f7da5993, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
@@ -2090,7 +2099,8 @@ PrefabInstance:
       propertyPath: m_Name
       value: ANGRY_Obstacle_1 (2)
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 2644398634243729787, guid: 15ddd336e60a15cd49f33a40f7da5993, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
@@ -2195,7 +2205,8 @@ PrefabInstance:
       propertyPath: m_Name
       value: ANGRY_Obstacle_2 (1)
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 2644398634243729787, guid: 15ddd336e60a15cd49f33a40f7da5993, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
@@ -2269,7 +2280,8 @@ PrefabInstance:
       propertyPath: m_Name
       value: ANGRY_Obstacle_1 (2)
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 2644398634243729787, guid: 15ddd336e60a15cd49f33a40f7da5993, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
@@ -2605,7 +2617,8 @@ PrefabInstance:
       propertyPath: m_Name
       value: ANGRY_Obstacle_2 (2)
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 2644398634243729787, guid: 15ddd336e60a15cd49f33a40f7da5993, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
@@ -2700,12 +2713,24 @@ PrefabInstance:
     m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: 3130138791837361295, guid: 75352c2ac027a632995ae496df76e3d8, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 3130138791837361295, guid: 75352c2ac027a632995ae496df76e3d8, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 1.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 3130138791837361295, guid: 75352c2ac027a632995ae496df76e3d8, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 3130138791837361295, guid: 75352c2ac027a632995ae496df76e3d8, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 19.372643
+      value: 18.38
       objectReference: {fileID: 0}
     - target: {fileID: 3130138791837361295, guid: 75352c2ac027a632995ae496df76e3d8, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.5000002
+      value: 0.81
       objectReference: {fileID: 0}
     - target: {fileID: 3130138791837361295, guid: 75352c2ac027a632995ae496df76e3d8, type: 3}
       propertyPath: m_LocalPosition.z
@@ -3094,7 +3119,8 @@ PrefabInstance:
       propertyPath: m_Name
       value: ANGRY_Obstacle_1
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 2644398634243729787, guid: 15ddd336e60a15cd49f33a40f7da5993, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
